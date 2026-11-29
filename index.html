@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoShare 30-60-90 growth plan · Jai Wadhwa</title>
+<meta name="description" content="A first-90-days growth plan for DoShare Personal Cloud, built from public information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Direction: a printed planning deck. Cream paper, dark ink, one green for "what I'd do".
+   Slides are 16:9 frames on wide screens and plain stacked pages on a phone. */
+:root{
+  --paper:#f4f1e8; --sheet:#fbf9f3; --ink:#1d1c18; --ink-2:#55524a; --rule:#cfc9b8; --go:#2d5b3c;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--serif)}
+.deck{padding:1.5rem 1rem 3rem}
+.slide{background:var(--sheet);max-width:68rem;margin:0 auto 1.5rem;padding:2.25rem 2.5rem 2rem;scroll-snap-align:start;position:relative;box-shadow:0 1px 0 var(--rule)}
+@media (min-width:900px){
+  .slide{aspect-ratio:16/9;display:flex;flex-direction:column;overflow:hidden}
+}
+.no{font-family:var(--mono);font-size:.78rem;color:var(--ink-2);position:absolute;right:1.25rem;bottom:.9rem}
+h1,h2{font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.6rem;letter-spacing:-.01em;max-width:18ch}
+h2{font-size:1.75rem;max-width:40ch}
+h3{font-size:1.02rem;margin:0;font-weight:600}
+p{margin:.6rem 0 0}
+.lede{font-size:1.15rem;max-width:44ch;color:var(--ink-2)}
+.small{font-size:.86rem;color:var(--ink-2)}
+.mono{font-family:var(--mono);font-size:.8rem}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.go{color:var(--go)}
+.body{margin-top:1.25rem;flex:1;min-height:0}
+.cols{display:grid;gap:1.5rem 2rem;grid-template-columns:1fr}
+@media (min-width:900px){
+  .cols.c2{grid-template-columns:1fr 1fr}
+  .cols.c3{grid-template-columns:1fr 1fr 1fr}
+}
+ul.facts{list-style:none;margin:0;padding:0}
+ul.facts li{padding:.45rem 0;border-bottom:1px solid var(--rule)}
+ul.facts li:last-child{border-bottom:0}
+ul.facts b{font-weight:600}
+
+/* cover */
+.cover{justify-content:space-between}
+.cover .by{font-size:1rem}
+
+/* funnel: a row of steps joined by a line, the step I'd fix first in green */
+.funnel{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+.funnel li{padding:.55rem 0 .55rem 1.1rem;border-left:2px solid var(--ink);position:relative}
+.funnel li::before{content:"";position:absolute;left:-6px;top:1rem;width:10px;height:10px;background:var(--sheet);border:2px solid var(--ink);border-radius:50%}
+.funnel li.fix{border-left-color:var(--go)}
+.funnel li.fix::before{border-color:var(--go);background:var(--go)}
+.funnel .ev{display:block;font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
+.funnel .q{display:block;font-size:.9rem}
+@media (min-width:900px){
+  .funnel{grid-template-columns:repeat(6,1fr);gap:0}
+  .funnel li{border-left:0;border-top:2px solid var(--ink);padding:1rem .8rem 0 0}
+  .funnel li::before{left:0;top:-7px}
+  .funnel li.fix{border-top-color:var(--go)}
+}
+
+/* channel tests */
+.test h3{font-size:1.1rem}
+.test .rule{margin-top:.6rem;font-size:.88rem;border-top:1px solid var(--rule);padding-top:.5rem}
+.test .rule span{display:grid;grid-template-columns:4rem 1fr;gap:.5rem;margin:.15rem 0}
+.test .rule b{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--ink-2);padding-top:.15rem}
+
+/* price ladder: storage you get per rupee, drawn to scale */
+.ladder{margin-top:1rem;font-size:.9rem}
+.ladder .row{display:grid;grid-template-columns:9.5rem 1fr 4.2rem;align-items:center;gap:.75rem;padding:.3rem 0}
+.ladder .bar{height:14px;background:var(--ink)}
+.ladder .row.them .bar{background:transparent;border:1.5px dashed var(--ink-2)}
+.ladder .row.gap .bar{background:var(--go)}
+.ladder .p{font-family:var(--mono);font-size:.8rem;text-align:right}
+@media (max-width:520px){.ladder .row{grid-template-columns:7rem 1fr 3.6rem}}
+
+/* 12 weeks */
+.phase{border-top:2px solid var(--ink);padding-top:.6rem}
+.phase .wk{font-family:var(--mono);font-size:.78rem;color:var(--ink-2)}
+.phase .metric{margin-top:.7rem;padding:.55rem .7rem;background:var(--paper);font-size:.92rem}
+.phase .metric b{color:var(--go)}
+.phase ul{margin:.5rem 0 0;padding-left:1.1rem;font-size:.92rem}
+.phase li{margin:.2rem 0}
+
+footer{max-width:68rem;margin:0 auto;padding:0 .25rem;font-size:.8rem;color:var(--ink-2)}
+footer ol{padding-left:1.2rem}
+@media (max-width:700px){
+  body{font-size:16px}
+  .slide{padding:1.5rem 1.1rem 2.25rem}
+  h1{font-size:2rem}
+  h2{font-size:1.4rem}
+}
+@media print{
+  body{background:#fff}.deck{padding:0}
+  .slide{box-shadow:none;page-break-after:always;margin:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide cover" aria-label="Cover">
+  <div>
+    <p class="mono">DoShare · first 90 days as Head of Growth</p>
+    <h1 style="margin-top:1rem">Grow DoShare through families, not through file sharers</h1>
+    <p class="lede">A 30-60-90 day plan built only from what's public: the site, the pricing page, the GitHub org and the app releases. Where I'm guessing, I say so.</p>
+  </div>
+  <p class="by">Jai Wadhwa · Nov 2026 · <a href="mailto:jai.w8a@gmail.com">jai.w8a@gmail.com</a></p>
+  <span class="no">1 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s2">
+  <h2 id="s2">What DoShare looks like from the outside</h2>
+  <div class="body cols c2">
+    <ul class="facts">
+      <li><b>Product:</b> an end-to-end encrypted personal cloud, pitched as "share, store and enjoy your memories with people you love". It's made by Mutatech Pvt Ltd in India.</li>
+      <li><b>Platforms:</b> Windows, macOS, Linux and an Android APK from download.doshare.me. iOS is still in progress.</li>
+      <li><b>Price:</b> ₹19/mo for 50 GB, then ₹199 for 200 GB, up to ₹5,999 for 10 TB. There are also "forever" plans.</li>
+    </ul>
+    <ul class="facts">
+      <li><b>Channels in use:</b> Discord, r/Do_Share, X, YouTube, Instagram and Product Hunt. The site carries a Google Ads tag, so paid search has at least been tried.</li>
+      <li><b>Builder crowd:</b> the GitHub org has 12 public repos and a CLI. Early users look like developers and privacy fans.</li>
+      <li><b>The post:</b> "Opportunity to build something intra-generational." I read that as the family vault: one place where three generations' photos live and get seen.</li>
+    </ul>
+  </div>
+  <p class="small">What I can't see: signups, paid users, retention, or where the Android APK installs come from. Slide 8 lists what I'd ask for on day one.</p>
+  <span class="no">2 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s3">
+  <h2 id="s3">The bet: the real competitor is the "storage full" warning</h2>
+  <div class="body cols c2">
+    <div>
+      <p>Families in India don't pick a cloud. They hit a wall. Google Photos stops at 15 GB free, the phone fills up with WhatsApp forwards, and someone in the house has to deal with it.</p>
+      <p>That moment is when DoShare can win. The pitch is simple: "Move the family's photos somewhere private, cheaper than Google One, and everyone can see them."</p>
+      <p>About 93% of mobile traffic in India is Android, so missing iOS matters less here than it would elsewhere. Lead with Android and the web.</p>
+    </div>
+    <div>
+      <h3>Who I'd go after first</h3>
+      <ul class="facts">
+        <li><b>The family IT person,</b> 22–35, who gets asked "why is my phone full?" They install it, pay for it, and invite everyone else.</li>
+        <li><b>Parents</b> with 10+ years of photos split across old phones and WhatsApp. They have the pain but won't set things up themselves.</li>
+        <li><b>Grandparents</b> mostly view and don't upload. They're the reason a shared vault beats a private backup.</li>
+      </ul>
+      <p class="small">Not first: developers and privacy enthusiasts. They found DoShare already, but they don't bring families with them.</p>
+    </div>
+  </div>
+  <span class="no">3 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s4">
+  <h2 id="s4">The funnel I'd map in week one, and the step I'd fix first</h2>
+  <ol class="funnel">
+    <li><b>Lands</b><span class="q">Which page and which source?</span><span class="ev">page_view · utm_*</span></li>
+    <li><b>Signs up</b><span class="q">Google sign-in vs email</span><span class="ev">signup_completed</span></li>
+    <li><b>Installs</b><span class="q">How many web signups get the APK?</span><span class="ev">app_first_open · platform</span></li>
+    <li class="fix"><b>First backup</b><span class="q">Do they upload 50+ photos on day one?</span><span class="ev">upload_batch · file_count</span></li>
+    <li class="fix"><b>Invites family</b><span class="q">Does anyone else open the album?</span><span class="ev">invite_sent · invite_accepted</span></li>
+    <li><b>Pays</b><span class="q">Which plan, after how many days and GB?</span><span class="ev">plan_purchased · gb_used</span></li>
+  </ol>
+  <div class="body cols c2" style="margin-top:1.5rem">
+    <p>A storage product only works once the files are actually in it. My guess is that the biggest drop comes between signup and the first real backup. An APK side-load and an empty vault are a hard start.</p>
+    <p>I'd define activation as <span class="go">50+ photos backed up and one family member invited within 7 days</span>, check it against 30-day retention, and adjust the cut-offs to whatever the data shows.</p>
+  </div>
+  <span class="no">4 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s5">
+  <h2 id="s5">Three channels to test first</h2>
+  <div class="body cols c3">
+    <div class="test">
+      <h3>1. "Storage full" search</h3>
+      <p>Bid on high-intent searches like "google photos storage full", "free up phone storage" and "google one alternative", in English and Hindi. Land people on a page that compares DoShare with Google One.</p>
+      <p class="small">Why first: the Ads tag is already on the site, and these searchers have the problem right now.</p>
+      <p class="rule"><span><b>Budget</b><span style="display:block">₹60k over 4 weeks</span></span><span><b>Keep if</b><span style="display:block">cost per paying user ≤ 6 months of the plan they buy</span></span><span><b>Kill if</b><span style="display:block">activation is under half the organic rate</span></span></p>
+    </div>
+    <div class="test">
+      <h3>2. The family invite loop</h3>
+      <p>Make "share this album with family" the second screen after the first backup. Invitees get the album in a browser with no install. Free storage for both people once the invite is accepted.</p>
+      <p class="small">Why: every vault should bring in 2–4 relatives. That's the "intra-generational" part, and it costs product time, not ad money.</p>
+      <p class="rule"><span><b>Cost</b><span style="display:block">about 2 eng-weeks</span></span><span><b>Keep if</b><span style="display:block">0.5+ accepted invites per activated user</span></span><span><b>Kill if</b><span style="display:block">invitees never return after the first view</span></span></p>
+    </div>
+    <div class="test">
+      <h3>3. Wedding albums</h3>
+      <p>CAIT estimated 46 lakh weddings in the Nov–Dec 2025 season. Photographers still deliver through Drive links that expire. Offer them free branded delivery albums, so guests and relatives land in DoShare.</p>
+      <p class="small">Why: one wedding puts 100+ people in front of a shared album, and photographers repeat every week of the season.</p>
+      <p class="rule"><span><b>Budget</b><span style="display:block">₹30k plus outreach to 40 studios</span></span><span><b>Keep if</b><span style="display:block">10+ studios deliver twice</span></span><span><b>Kill if</b><span style="display:block">guests view but don't sign up</span></span></p>
+    </div>
+  </div>
+  <p class="small">Held back for now: influencer campaigns, broad Meta ads and another Product Hunt launch. They'd bring traffic before the funnel can keep it.</p>
+  <span class="no">5 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s6">
+  <h2 id="s6">One pricing gap I'd test in month two</h2>
+  <div class="body cols c2">
+    <div>
+      <p>DoShare jumps from ₹19 for 50 GB to ₹199 for 200 GB. Google One's 100 GB plan sits in between at ₹130 and can be shared with 5 family members. A family that outgrows 50 GB faces a 10× price jump, and the alternative they already know is cheaper.</p>
+      <p>Test: a <span class="go">family plan at about ₹99/mo for 200 GB shared by up to 5 people</span>, shown only to accounts that are 80% full or have an accepted invite. Judge it on revenue per account, not conversion alone.</p>
+    </div>
+    <div class="ladder" role="img" aria-label="Monthly price of each plan, drawn to scale: DoShare 50 GB at 19 rupees, Google One 100 GB at 130, DoShare 200 GB at 199, the proposed family plan 200 GB at 99.">
+      <p class="mono" style="margin:0 0 .4rem">₹ per month, to scale</p>
+      <div class="row"><span>DoShare 50 GB</span><span class="bar" style="width:9.5%"></span><span class="p">₹19</span></div>
+      <div class="row gap"><span>Family 200 GB (test)</span><span class="bar" style="width:49.7%"></span><span class="p">₹99</span></div>
+      <div class="row them"><span>Google One 100 GB</span><span class="bar" style="width:65.3%"></span><span class="p">₹130</span></div>
+      <div class="row"><span>DoShare 200 GB</span><span class="bar" style="width:100%"></span><span class="p">₹199</span></div>
+      <p class="small">Dashed: competitor. Green: the plan I'd test. Prices from getcloud.doshare.me/pricing and Google One India, Nov 2026.</p>
+    </div>
+  </div>
+  <span class="no">6 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s7">
+  <h2 id="s7">Weeks 1–12, one metric per phase</h2>
+  <div class="body cols c3">
+    <div class="phase">
+      <span class="wk">Days 1–30 · measure and fix</span>
+      <h3>Get the funnel on one page</h3>
+      <ul>
+        <li>Event tracking for the 6 steps, with a UTM on every link we post</li>
+        <li>Talk to 15 paying users and 15 who churned</li>
+        <li>Fix the first-backup flow (auto-pick camera folders)</li>
+        <li>Start the search test</li>
+      </ul>
+      <p class="metric">Metric: <b>7-day activation rate</b>. Set a baseline in week 2, then target +10 points.</p>
+    </div>
+    <div class="phase">
+      <span class="wk">Days 31–60 · build the loop</span>
+      <h3>Make every vault invite family</h3>
+      <ul>
+        <li>Ship browser-only shared albums and the two-sided storage reward</li>
+        <li>Run the wedding pilot with 40 studios</li>
+        <li>Turn on the family-plan price test</li>
+        <li>Cut or double the search budget</li>
+      </ul>
+      <p class="metric">Metric: <b>accepted invites per activated user</b>. Target 0.5 or higher.</p>
+    </div>
+    <div class="phase">
+      <span class="wk">Days 61–90 · scale what worked</span>
+      <h3>Put money behind one channel</h3>
+      <ul>
+        <li>Move budget to the channel with the best cost per paying user</li>
+        <li>Send the "storage full" nudge from inside the app</li>
+        <li>Plan iOS around what Android retention shows</li>
+        <li>Write a Q2 plan with real CAC and payback numbers</li>
+      </ul>
+      <p class="metric">Metric: <b>new paying family vaults per week</b>, with CAC payback under 6 months.</p>
+    </div>
+  </div>
+  <span class="no">7 / 8</span>
+</section>
+
+<section class="slide" aria-labelledby="s8">
+  <h2 id="s8">What this plan assumes</h2>
+  <div class="body cols c3">
+    <div>
+      <h3>Team</h3>
+      <p>Me, about 20% of one engineer for the loop and the onboarding fixes, and a part-time freelancer for search copy and the photographer outreach. No new full-time hires before day 60.</p>
+    </div>
+    <div>
+      <h3>Budget</h3>
+      <p>About ₹1L a month in cash for paid tests: ₹60k on search and ₹30k for the wedding pilot, with ₹10k held back. All of it can stop in a week if a test fails its kill line.</p>
+    </div>
+    <div>
+      <h3>Day-one asks</h3>
+      <ul class="facts">
+        <li>Read access to signups, uploads and payments</li>
+        <li>Past Google Ads data</li>
+        <li>Monthly paying users by plan</li>
+        <li>Storage cost per GB (sets the floor for the family plan)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">If the data shows activation is already healthy, I'd skip the first month's fixes and start the loop and the wedding pilot earlier.</p>
+  <span class="no">8 / 8</span>
+</section>
+
+</main>
+<footer>
+  <p>Sources (checked 29 Nov 2026):</p>
+  <ol>
+    <li>DoShare product, pricing and FAQ: <a href="https://getcloud.doshare.me">getcloud.doshare.me</a>; releases: <a href="https://download.doshare.me">download.doshare.me</a>; code: <a href="https://github.com/doshareme">github.com/doshareme</a></li>
+    <li>Google One India plans: <a href="https://one.google.com/about/plans">one.google.com/about/plans</a> (100 GB Basic, ₹130/mo, shareable with 5 people)</li>
+    <li>Android share of mobile traffic in India: <a href="https://gs.statcounter.com/os-market-share/mobile/india">StatCounter</a>, May–Oct 2026, 92–95%</li>
+    <li>Wedding season estimate: <a href="https://cait.in/">CAIT</a>, 46 lakh weddings, 1 Nov – 14 Dec 2025</li>
+  </ol>
+  <p>Budgets, targets and the ₹99 family plan are my own assumptions, not DoShare numbers.</p>
+</footer>
+</body>
+</html>
